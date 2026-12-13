@@ -4,8 +4,8 @@ from orchestration.input_context.primary_input import PrimaryInput
 from orchestration.input_context.primary_input_type import PrimaryInputType
 from orchestration.input_context.analysis_metadata import AnalysisMetadata
 
-from email_input import EmailInput
-from email_parser import EmailParsre
+from .email_input import EmailInput
+from .email_parser import EmailParser
 
 class EmailAdapter(BaseInputAdapter) :
 
