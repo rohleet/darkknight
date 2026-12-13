@@ -391,13 +391,13 @@ def extract_url_features(url: str) -> dict:
 def main():
 
     # Load original dataset
-    df = pd.read_csv("../dataset/url_dataset.csv")
+    df = pd.read_csv("dataset/test_dataset.csv")
 
     # Make sure required columns exist
     if "url" not in df.columns:
         raise ValueError("Dataset does not contain 'url' column")
 
-    if "type" not in df.columns:
+    if "status" not in df.columns:
         raise ValueError("Dataset does not contain 'type' column")
 
     print(f"Loaded {len(df)} URLs")
@@ -418,12 +418,12 @@ def main():
         [
             df[["url"]],
             feature_df,
-            df[["type"]]
+            df[["status"]]
         ],
         axis=1
     )
 
-    OUTPUT_FILE = "../dataset/engineered_dataset.csv"
+    OUTPUT_FILE = "dataset/test_dataset_output.csv"
 
     # Save
     engineered_df.to_csv(
