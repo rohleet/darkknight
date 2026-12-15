@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from orchestration.input_context.context import InputContext
+from backend.orchestration.input_context.context import InputContext
 
 class BaseInputAdapter(ABC) :
 

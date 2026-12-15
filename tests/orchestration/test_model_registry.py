@@ -1,5 +1,5 @@
-from orchestration.registry.model_registry import model_registry_class
-from orchestration.registry.detector_metadata import DetectorMetadata
+from backend.orchestration.registry.model_registry import model_registry_class
+from backend.orchestration.registry.detector_metadata import DetectorMetadata
 
 # # List registered detectors
 # for detector in registry.list_detectors():

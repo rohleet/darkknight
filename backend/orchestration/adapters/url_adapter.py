@@ -1,10 +1,10 @@
 from urllib import urlsplit
 
-from orchestration.adapters.base_adapter import BaseInputAdapter
-from orchestration.input_context.context import InputContext
-from orchestration.input_context.primary_input import PrimaryInput
-from orchestration.input_context.primary_input_type import PrimaryInputType
-from orchestration.input_context.analysis_metadata import AnalysisMetadata
+from backend.orchestration.adapters.base_adapter import BaseInputAdapter
+from backend.orchestration.input_context.context import InputContext
+from backend.orchestration.input_context.primary_input import PrimaryInput
+from backend.orchestration.input_context.primary_input_type import PrimaryInputType
+from backend.orchestration.input_context.analysis_metadata import AnalysisMetadata
 
 class UrlAdapter(BaseInputAdapter) :
 

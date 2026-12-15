@@ -4,7 +4,7 @@ from email.message import Message
 from email.parser import BytesParser, Parser
 from email import policy
 
-import email_utils as eu
+import backend.orchestration.adapters.email.email_utils as eu
 
 IGNORED_TAGS = {
     "script",
