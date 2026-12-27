@@ -73,3 +73,5 @@ dataset/
 .pytest_cache/
 .coverage
 htmlcov/
+
+tests/

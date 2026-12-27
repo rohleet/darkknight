@@ -7,8 +7,6 @@ from .primary_input_type import PrimaryInputType
 @dataclass
 class PrimaryInput :
 
-    input_type: PrimaryInputType = PrimaryInputType.UNDEFINED
-
     original_content : Any
 
     normalized_content: Any = None
@@ -18,3 +16,5 @@ class PrimaryInput :
     artifacts: ExtractedArtifacts = field(
         default_factory=ExtractedArtifacts
     )
+
+    input_type: PrimaryInputType = PrimaryInputType.UNDEFINED
