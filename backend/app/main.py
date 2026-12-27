@@ -2,21 +2,20 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import health, analysis
+from app.core.config import settings
 
 
 app = FastAPI(
-    title="Dark Knight API",
+    title=settings.APP_NAME,
     description="AI-powered phishing detection system",
-    version="1.0.0"
+    version="1.0.0",
+    debug=settings.DEBUG
 )
 
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://localhost:5173"
-    ],
+    allow_origins=settings.FRONTEND_ORIGINS,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
