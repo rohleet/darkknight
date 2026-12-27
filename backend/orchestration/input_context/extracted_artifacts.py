@@ -5,11 +5,11 @@ from typing import Any
 @dataclass
 class ExtractedArtifacts :
 
-    urls : list[str] = field(default_factory=str)
+    urls : list[str] = field(default_factory=list)
 
-    email_adresses : list[str] = field(default_factory=str)
+    email_adresses : list[str] = field(default_factory=list)
 
-    domains : list[str] = field(default_factory=str)
+    domains : list[str] = field(default_factory=list)
 
     qr_code_links: list[str] = field(default_factory=list)
 

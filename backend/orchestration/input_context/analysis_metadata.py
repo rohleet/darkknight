@@ -14,6 +14,6 @@ class AnalysisMetadata :
     created_at : datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
     # analysis_time : 
-    status : str = AnalysisStatus.PENDING
+    status : AnalysisStatus = AnalysisStatus.PENDING
     
     source: str | None = None

@@ -7,9 +7,9 @@ from .primary_input_type import PrimaryInputType
 @dataclass
 class PrimaryInput :
 
-    input_type : str = PrimaryInputType.UNDEFINED
+    input_type: PrimaryInputType = PrimaryInputType.UNDEFINED
 
-    Original_content : Any
+    original_content : Any
 
     normalized_content: Any = None
 
