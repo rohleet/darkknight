@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
-from backend.orchestration.input_context.context import InputContext
+from backend.input_processing.input_context.context import InputContext
 
 class BaseInputAdapter(ABC) :
 

@@ -1,11 +1,11 @@
 from urllib.parse import urlsplit
 
-from backend.orchestration.adapters.base_adapter import BaseInputAdapter
+from backend.input_processing.adapters.base_adapter import BaseInputAdapter
 
-from backend.orchestration.input_context.context import InputContext
-from backend.orchestration.input_context.primary_input import PrimaryInput
-from backend.orchestration.input_context.primary_input_type import PrimaryInputType
-from backend.orchestration.input_context.analysis_metadata import AnalysisMetadata
+from backend.input_processing.input_context.context import InputContext
+from backend.input_processing.input_context.primary_input import PrimaryInput
+from backend.input_processing.input_context.primary_input_type import PrimaryInputType
+from backend.input_processing.input_context.analysis_metadata import AnalysisMetadata
 
 
 class UrlAdapter(BaseInputAdapter):

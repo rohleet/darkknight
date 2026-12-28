@@ -1,6 +1,6 @@
 from .detector_metadata import DetectorMetadata
 
-class model_registry_class :
+class ModelRegistry :
 
     def __init__(self):
 
@@ -38,8 +38,7 @@ class model_registry_class :
 
             detectors.append(entry)
 
-        if not detectors :
-            raise ValueError("No detectors are registered in the registry")
+        return detectors
             
 
     def get_metadata(self,name : str,code : int):
