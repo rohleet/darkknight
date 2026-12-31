@@ -12,8 +12,6 @@ class DetectorRoute:
     detector_name: DetectorType
     detector_instance: Any
 
-    capabilities: list[str] = field(default_factory=list)
-
 
 @dataclass
 class InputRoute:
@@ -21,7 +19,7 @@ class InputRoute:
     input_type: PrimaryInputType
     input_reference: Any
 
-    selected_detectors: DetectorRoute | None = None
+    selected_detector: DetectorRoute | None = None
 
 
 @dataclass
