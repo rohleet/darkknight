@@ -1,4 +1,6 @@
 from .detector_metadata import DetectorMetadata
+from input_processing.input_context.primary_input_type import PrimaryInputType
+from detector_type import DetectorType
 
 class ModelRegistry :
 
@@ -82,3 +84,12 @@ class ModelRegistry :
 
         return True
 
+    def get_entry_for_input(self, input_type: PrimaryInputType):
+        for entry in self._detectors.values():
+
+            metadata = entry["metadata"]
+
+            if metadata.enabled and input_type in metadata.supported_inputs:
+                return entry
+
+        return None

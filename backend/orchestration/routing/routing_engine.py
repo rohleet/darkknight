@@ -1,5 +1,5 @@
 from input_processing.input_context.context import InputContext
-from routing_plan import RoutingPlan, DetectorRoute, InputRoute, PrimaryInputRoute, ArtifactRoute
+from routing_plan import RoutingPlan, DetectorRoute, PrimaryInputRoute, ArtifactRoute
 from registry.detector_type import DetectorType
 from registry.model_registry import ModelRegistry
 from input_processing.input_context.primary_input_type import PrimaryInputType
@@ -24,22 +24,15 @@ class RoutingEngine :
             analysis_id=context.analysis_metadata.analysis_id
         )
 
-        available_model_inputs: list = [
-            detector["metadata"].supported_input 
-            for detector in self.registry._detectors
-        ]
+        entry = self.registry.get_entry_for_input(primary_input_type)
 
-        input_types : list[PrimaryInputType]=[primary_input_type] + [
-            input_type
-            for attribute, input_type in self.ARTIFACT_TYPE_MAPPING.items()
-            if getattr(context.primary_input.artifacts, attribute)
-        ]
-
-        if primary_input_type in available_model_inputs:
+        if entry is not None :
             routing_plan.primary_input = PrimaryInputRoute(
                 input_type=primary_input_type,
                 input_reference=context.primary_input,
-                selected_detector=DetectorRoute(detector_name=DetectorType(primary_input_type.value))
+                selected_detector=DetectorRoute(
+                    detector_name=DetectorType(entry["metadata"].name),
+                    detector_instance=entry["instance"])
             )
         else:
             raise ValueError(
@@ -49,19 +42,35 @@ class RoutingEngine :
         for attribute, values in artifacts.items():
 
             if isinstance(values, list):
+
+                input_type = self.ARTIFACT_TYPE_MAPPING.get(attribute)
+
+                if input_type is None:
+                    continue
+
+                entry = self.registry.get_entry_for_input(input_type)
+
+                if entry is None :
+                    raise ValueError(
+                        f"No compatible detector available for {input_type}"
+                    )
+
+                selected_detector = DetectorRoute(
+                    detector_name=DetectorType(entry["metadata"].name),
+                    detector_instance=entry["instance"]
+                )
+
                 for value in values:
-                    if self.ARTIFACT_TYPE_MAPPING[attribute] in available_model_inputs :
-                        routing_plan.artifacts.append(
-                            ArtifactRoute(
-                                input_type=self.ARTIFACT_TYPE_MAPPING[attribute],
-                                input_reference=value,
-                                selected_detector=DetectorRoute(detector_name=DetectorType(self.ARTIFACT_TYPE_MAPPING(attribute)))
-                            ))
-                    
+                    routing_plan.artifacts.append(
+                        ArtifactRoute(
+                            input_type=input_type,
+                            input_reference=value,
+                            selected_detector=selected_detector
+                        )
+                    )
 
             elif isinstance(values, dict):
-                for key, value in values.items():
-                    pass
+                pass
                 
 
         return routing_plan

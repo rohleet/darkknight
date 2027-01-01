@@ -3,9 +3,10 @@ from enum import Enum
 
 class DetectorType(str, Enum):
 
+    UNDEFINED = 'undefined'
     URL = "url"
     EMAIL = "email"
     IMAGE = "image"
-    MESSAGE = "message"
+    TEXT = 'text'
     QR_CODE = "qr_code"
-    DOCUMENT = "document"
+    FILE = 'file'
