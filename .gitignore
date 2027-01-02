@@ -58,11 +58,6 @@ ml/models/
 Thumbs.db
 
 # =========================
-# Logs
-# =========================
-*.log
-
-# =========================
 # Build / Distribution
 # =========================
 dist/
@@ -75,3 +70,18 @@ dataset/
 htmlcov/
 
 tests/
+
+# Logs
+*.log
+infrastructure/logging/*.log
+
+# Saved ML Models & Weights
+infrastructure/model_storage/*.pkl
+infrastructure/model_storage/*.joblib
+infrastructure/model_storage/*.pt
+infrastructure/model_storage/*.bin
+infrastructure/model_storage/*.safetensors
+
+# Local Databases (if using SQLite locally)
+*.db
+*.sqlite3
