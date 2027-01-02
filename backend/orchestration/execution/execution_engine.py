@@ -2,8 +2,9 @@ from routing.routing_plan import RoutingPlan,PrimaryInputRoute, ArtifactRoute
 
 from detectors.base.detector_input import DetectorInput
 from detectors.base.detector_output import DetectorOutput
+from detectors.base.detector_status import DetectorStatus
 
-
+from execution_result import ExecutionResult
 
 class ExecutionEngine :
 
@@ -12,29 +13,42 @@ class ExecutionEngine :
 
     def execute(self,routing_plan : RoutingPlan):
 
-        results = {
-            "primary_input": None,
-            "artifacts": []
-        }
+        result = ExecutionResult(analysis_id=routing_plan.analysis_id)
 
         if routing_plan.primary_input is not None:
-            results["primary_input"] = self._execute_route(
+            result.primary_output = self._execute_route(
                 routing_plan.primary_input
             )
 
-        results["artifacts"] = [
+        result.artifacts_output = [
             self._execute_route(route)
             for route in routing_plan.artifacts
         ]
 
-        return results
+        return result
         
 
     def _execute_route(self,route) :
 
-        return route.selected_detector.detector_instance.analyze(
-            self._build_detector_input(route)
-        )
+        try :
+            output = route.selected_detector.detector_instance.analyze(
+                self._build_detector_input(route)
+            )
+
+            if not isinstance(output, DetectorOutput):
+                raise TypeError(
+                    "Detector must return a DetectorOutput instance"
+                )
+
+            return output
+
+        except Exception as error :
+            return DetectorOutput(
+                detector_name=route.selected_detector.detector_name.value,
+                detector_version="unknown",
+                status=DetectorStatus.FAILED,
+                error=str(error)
+            )
 
 
     def _build_detector_input(self,route) :
